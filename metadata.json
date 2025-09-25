@@ -1,0 +1,7 @@
+{
+  "name": "Fact Checker App",
+  "description": "Fact Check Any Content (Text / Image (Text extracted from Image) / URL)",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

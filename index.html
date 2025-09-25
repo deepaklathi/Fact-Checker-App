@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Prompt Gemini</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1877f2">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="index.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "@google/genai": "https://esm.sh/@google/genai@^0.7.0"
+      }
+    }
+  </script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+  <main>
+    <h1>Prompt Gemini</h1>
+
+    <div class="tab-container">
+      <button id="text-tab" class="tab-button active" aria-controls="text-panel" aria-selected="true">Text</button>
+      <button id="image-tab" class="tab-button" aria-controls="image-panel" aria-selected="false">Image & Text</button>
+      <button id="url-tab" class="tab-button" aria-controls="url-panel" aria-selected="false">URL & Text</button>
+      <button id="history-tab" class="tab-button" aria-controls="history-panel" aria-selected="false">History</button>
+    </div>
+
+    <div id="text-panel" class="input-panel active" role="tabpanel" aria-labelledby="text-tab">
+      <div class="prompt-container">
+        <div class="input-wrapper">
+          <textarea id="prompt-input" placeholder="Enter your prompt here..." aria-label="Prompt Input" rows="3"></textarea>
+          <button id="mic-prompt-input" class="mic-button" aria-label="Start voice input">
+            <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px" fill="#5f6368"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.49 6-3.31 6-6.72h-1.7z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="image-panel" class="input-panel" role="tabpanel" aria-labelledby="image-tab" hidden>
+       <div class="prompt-container vertical">
+         <div class="input-wrapper">
+           <textarea id="image-prompt-input" placeholder="Optional: ask a question about the image..." aria-label="Image Prompt Input" rows="3"></textarea>
+           <button id="mic-image-prompt-input" class="mic-button" aria-label="Start voice input">
+             <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px" fill="#5f6368"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.49 6-3.31 6-6.72h-1.7z"/></svg>
+           </button>
+         </div>
+         <input type="file" id="image-input" accept="image/*" aria-label="Image Upload" hidden>
+         <label for="image-input" class="file-label">Choose an Image</label>
+         <img id="image-preview" src="#" alt="Image preview" class="hidden" />
+       </div>
+    </div>
+
+    <div id="url-panel" class="input-panel" role="tabpanel" aria-labelledby="url-tab" hidden>
+        <div class="prompt-container vertical">
+            <input type="url" id="url-input" placeholder="Enter a URL to analyze..." aria-label="URL Input">
+            <div class="input-wrapper">
+              <textarea id="url-prompt-input" placeholder="Enter your prompt (e.g., 'Summarize this page')" aria-label="URL Prompt Input" rows="3"></textarea>
+              <button id="mic-url-prompt-input" class="mic-button" aria-label="Start voice input">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px" fill="#5f6368"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.49 6-3.31 6-6.72h-1.7z"/></svg>
+              </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="history-panel" class="input-panel" role="tabpanel" aria-labelledby="history-tab" hidden>
+      <div id="history-list"></div>
+      <button id="clear-history-button" aria-label="Clear History">Clear History</button>
+    </div>
+
+    <button id="submit-button" aria-label="Submit Prompt">Submit</button>
+
+    <div id="loader" class="hidden" aria-hidden="true"></div>
+    <div id="response-container" aria-live="polite"></div>
+    <div id="grounding-container"></div>
+  </main>
+  <script type="module" src="index.tsx"></script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
